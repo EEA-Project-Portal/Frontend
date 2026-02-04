@@ -21,12 +21,12 @@ export default function Home() {
     <ProtectedRoute>
       <div className="min-h-screen flex flex-col">
         {/* Top bar */}
-        <div className="flex items-center justify-between px-8 py-6 border-b">
-          <h1 className="text-xl font-medium">
+        <div className="flex items-center justify-between px-8 py-6 border-b bg-gray-300">
+          <h1 className="text-xl font-medium ">
             Welcome, {user?.name}
           </h1>
 
-          <Button variant="outline" size="icon" asChild>
+          <Button size="icon" asChild>
             <Link href="/profile">
               <User className="h-5 w-5" />
             </Link>

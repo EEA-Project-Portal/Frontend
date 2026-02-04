@@ -67,7 +67,10 @@ export default function Register() {
 
       localStorage.setItem(
         "pendingUser",
-        JSON.stringify(form)
+        JSON.stringify({
+          ...form,
+          role: "professor",
+        })
       );
 
       await api.post("/auth/send-otp", {

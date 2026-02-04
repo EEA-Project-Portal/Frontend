@@ -9,7 +9,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className="bg-gray-100">
         <AuthProvider>{children}</AuthProvider>
         <Toaster richColors position="top-right" />
       </body>

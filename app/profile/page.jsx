@@ -84,25 +84,25 @@ export default function Profile() {
                 <p><strong>Roll No:</strong> {user.rollNo}</p>
                 <p><strong>Department:</strong> {user.department}</p>
                 <p><strong>CPI:</strong> {user.cpi}</p>
-
-                <p className="flex gap-2 items-center">
-                  <strong>Status:</strong>
-                  {user.approved ? (
-                    <Badge className="bg-green-600 text-white">
-                      Verified
-                    </Badge>
-                  ) : (
-                    <Badge variant="secondary">
-                      Pending Admin Verification
-                    </Badge>
-                  )}
-                </p>
               </>
             )}
 
             {user.role === "professor" && (
               <p><strong>Department:</strong> {user.department}</p>
             )}
+
+            <p className="flex gap-2 items-center">
+              <strong>Status:</strong>
+              {user.approved ? (
+                <Badge className="bg-green-600 text-white">
+                  Verified
+                </Badge>
+              ) : (
+                <Badge variant="secondary">
+                  Pending Admin Verification
+                </Badge>
+              )}
+            </p>
 
             <Button onClick={() => setIsEditing(true)}>
               Edit Profile
