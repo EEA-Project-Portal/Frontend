@@ -15,6 +15,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
 
 export default function PendingStudents() {
   const { id } = useParams();
@@ -57,7 +58,7 @@ export default function PendingStudents() {
 
   return (
     <ProtectedRoute roles={["professor"]}>
-      <div className="container px-30 py-10">
+      <div className="container px-30 py-20">
         <h1 className="text-3xl font-semibold mb-6">
           Pending Student Requests
         </h1>
@@ -74,55 +75,61 @@ export default function PendingStudents() {
           </div>
         )}
 
-        <div className="flex flex-col gap-6">
-          {requests.map((req) => (
-            <Card key={req.id}>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  {req.student.name}
-                  <Badge variant="secondary">Pending</Badge>
-                </CardTitle>
-              </CardHeader>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {requests.map((req) => (
+          <Card key={req.id}>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-3">
+                {req.student.name}
+                <Badge variant="secondary">Pending</Badge>
+              </CardTitle>
+            </CardHeader>
 
-              <CardContent className="space-y-2 text-sm">
-                <p>
-                  <strong>Email:</strong> {req.student.email}
-                </p>
-                <p>
-                  <strong>Department:</strong>{" "}
-                  {req.student.department}
-                </p>
-                <p>
-                  <strong>Roll No:</strong>{" "}
-                  {req.student.rollNo}
-                </p>
-                <p>
-                  <strong>CPI:</strong> {req.student.cpi}
-                </p>
-                <p className="pt-2">
-                  <strong>Message:</strong>
-                </p>
-                <p className="text-muted-foreground">
-                  {req.message || "No message provided"}
-                </p>
-              </CardContent>
+            <CardContent className="space-y-2 text-sm">
+              <p>
+                <strong>Email:</strong> {req.student.email}
+              </p>
+              <p>
+                <strong>Department:</strong>{" "}
+                {req.student.department}
+              </p>
+              <p>
+                <strong>Roll No:</strong>{" "}
+                {req.student.rollNo}
+              </p>
+              <p>
+                <strong>CPI:</strong> {req.student.cpi}
+              </p>
+              <p className="pt-2">
+                <strong>Message:</strong>
+              </p>
+              <p className="text-muted-foreground">
+                {req.message || "No message provided"}
+              </p>
+            </CardContent>
 
-              <CardFooter className="flex gap-3 justify-end">
-                <Button
-                  onClick={() => approveRequest(req.id)}
-                >
-                  Approve
-                </Button>
-                <Button
-                  variant="destructive"
-                  onClick={() => declineRequest(req.id)}
-                >
-                  Decline
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+            <CardFooter className="flex gap-3 justify-end">
+              <Button asChild className="mr-5">
+                <Link href={`/projects/past_projects/professor/${req.student.id}`}>
+                  View Student's Past Projects
+                </Link>
+              </Button>
+
+              <Button onClick={() => approveRequest(req.id)}>
+                Approve
+              </Button>
+
+              <Button
+                variant="destructive"
+                onClick={() => declineRequest(req.id)}
+              >
+                Decline
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+
       </div>
     </ProtectedRoute>
   );

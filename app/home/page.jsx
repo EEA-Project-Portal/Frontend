@@ -70,12 +70,38 @@ export default function Home() {
                   </Button>
                 </CardContent>
               </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Past Projects</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Button asChild className="w-full">
+                    <Link href="/projects/past_projects">
+                      View
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>My Past Projects</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Button asChild className="w-full">
+                    <Link href="/projects/past_projects/student">
+                      View
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
             </div>
           )}
 
           {/* Professor dashboard */}
           {user?.role === "professor" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
               <Card>
                 <CardHeader>
                   <CardTitle>Manage Projects</CardTitle>
@@ -97,6 +123,19 @@ export default function Home() {
                   <Button asChild className="w-full">
                     <Link href="/projects/add">
                       Create
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Past Projects</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Button asChild className="w-full">
+                    <Link href="/projects/past_projects/professor">
+                      View
                     </Link>
                   </Button>
                 </CardContent>

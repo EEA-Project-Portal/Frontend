@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 import { toast } from "sonner";
+import Link from "next/link";
 
 export default function ApprovedStudents() {
   const { id } = useParams();
@@ -72,7 +73,7 @@ export default function ApprovedStudents() {
 
   return (
     <ProtectedRoute roles={["professor"]}>
-      <div className="container px-30 py-10">
+      <div className="container px-30 py-20">
         <h1 className="text-3xl font-semibold mb-6">
           Approved Students
         </h1>
@@ -89,7 +90,7 @@ export default function ApprovedStudents() {
           </p>
         )}
 
-        <div className="flex flex-col gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {students.map((req) => (
             <Card key={req.id}>
               <CardHeader>
@@ -119,6 +120,11 @@ export default function ApprovedStudents() {
               </CardContent>
 
               <CardFooter className="flex justify-end">
+                <Button asChild className="mr-5">
+                  <Link href={`/projects/past_projects/professor/${req.student.id}`}>
+                    View Student's Past Projects
+                  </Link>
+                </Button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button variant="destructive">

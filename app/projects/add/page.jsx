@@ -4,7 +4,6 @@ import { useState } from "react";
 import api from "../../../services/api";
 import ProtectedRoute from "../../../components/ProtectedRoute";
 import { useRouter } from "next/navigation";
-import { useAuth } from "../../../context/AuthContext";
 
 import {
   Card,
@@ -19,20 +18,32 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+
+import { Calendar } from "@/components/ui/calendar";
+
+import { format } from "date-fns";
+import { CalendarIcon } from "lucide-react";
+
 import { toast } from "sonner";
 
 export default function AddProject() {
-  const { user } = useAuth();
   const router = useRouter();
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [prerequisites, setPrerequisites] = useState("");
+  const [deadline, setDeadline] = useState();
   const [resources, setResources] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async () => {
-    if (!title || !description) {
-      toast.error("Title and description are required");
+    if (!title || !description || !prerequisites || !deadline) {
+      toast.error("Please fill all required fields");
       return;
     }
 
@@ -42,6 +53,8 @@ export default function AddProject() {
       await api.post("/projects", {
         title,
         description,
+        prereq: prerequisites,
+        req_deadline: deadline,
         materials: resources,
       });
 
@@ -59,7 +72,7 @@ export default function AddProject() {
 
   return (
     <ProtectedRoute roles={["professor"]}>
-      <div className="container mx-auto flex justify-center py-30">
+      <div className="container mx-auto flex justify-center py-12">
         <Card className="w-full max-w-2xl">
           <CardHeader>
             <CardTitle className="text-3xl">
@@ -67,43 +80,76 @@ export default function AddProject() {
             </CardTitle>
           </CardHeader>
 
-          <CardContent className="flex flex-col gap-6">
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="title">
-                Project Title
-              </Label>
+          <CardContent className="space-y-6">
+
+            {/* TITLE */}
+            <div>
+              <Label className="mb-2">Project Title *</Label>
               <Input
-                id="title"
-                placeholder="Title of the project"
                 value={title}
-                onChange={(e) =>
-                  setTitle(e.target.value)
-                }
+                placeholder="Enter project title"
+                onChange={(e) => setTitle(e.target.value)}
               />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="description">
-                Project Description
-              </Label>
+            {/* DESCRIPTION */}
+            <div>
+              <Label className="mb-2">Description *</Label>
               <Textarea
-                id="description"
-                placeholder="Describe the project, goals, and expectations"
-                rows={5}
+                rows={4}
                 value={description}
+                placeholder="Describe the project in detail"
                 onChange={(e) =>
                   setDescription(e.target.value)
                 }
               />
             </div>
 
-            <div className="flex flex-col gap-2">
-              <Label htmlFor="resources">
-                Resources (optional)
-              </Label>
+            {/* PREREQUISITES */}
+            <div>
+              <Label className="mb-2">Pre-requisites *</Label>
+              <Textarea
+                rows={3}
+                placeholder="Skills / Courses / CPI requirements, etc."
+                value={prerequisites}
+                onChange={(e) =>
+                  setPrerequisites(e.target.value)
+                }
+              />
+            </div>
+
+            {/* DEADLINE PICKER */}
+            <div>
+              <Label className="mb-2">Request Deadline (Date upto which students can apply) *</Label>
+
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start text-left font-normal"
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {deadline
+                      ? format(deadline, "PPP")
+                      : "Pick a date"}
+                  </Button>
+                </PopoverTrigger>
+
+                <PopoverContent className="w-auto p-0">
+                  <Calendar
+                    mode="single"
+                    selected={deadline}
+                    onSelect={setDeadline}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+
+            {/* RESOURCES */}
+            <div>
+              <Label className="mb-2">Resources (optional)</Label>
               <Input
-                id="resources"
-                placeholder="GitHub link, datasets, papers, reading material, etc."
                 value={resources}
                 onChange={(e) =>
                   setResources(e.target.value)
@@ -113,10 +159,7 @@ export default function AddProject() {
           </CardContent>
 
           <CardFooter className="flex justify-end">
-            <Button
-              onClick={handleSubmit}
-              disabled={loading}
-            >
+            <Button onClick={handleSubmit} disabled={loading}>
               {loading ? "Adding..." : "Add Project"}
             </Button>
           </CardFooter>

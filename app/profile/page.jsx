@@ -20,6 +20,31 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import Link from "next/link";
 
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
+
+const departments = [
+  { value: "Aerospace Engineering", label: "Aerospace Engineering (AE)" },
+  { value: "Biological Sciences and Bioengineering", label: "Biological Sciences and Bioengineering (BSBE)" },
+  { value: "Civil Engineering", label: "Civil Engineering (CE)" },
+  { value: "Chemical Engineering", label: "Chemical Engineering (CHE)" },
+  { value: "Chemistry", label: "Chemistry (CHM)" },
+  { value: "Computer Science and Engineering", label: "Computer Science and Engineering (CSE)" },
+  { value: "Economic Sciences", label: "Economic Sciences (ECO)" },
+  { value: "Electrical Engineering", label: "Electrical Engineering (EE)" },
+  { value: "Earth Sciences", label: "Earth Sciences (ES)" },
+  { value: "Mathematics and Statistics", label: "Mathematics and Statistics (MTH)" },
+  { value: "Mechanical Engineering", label: "Mechanical Engineering (ME)" },
+  { value: "Materials Science and Engineering", label: "Materials Science and Engineering (MSE)" },
+  { value: "Physics", label: "Physics (PHY)" },
+  { value: "Statistics and Data Science", label: "Statistics and Data Science (SDS)" },
+];
+
 export default function Profile() {
   const { user, logout, setUser } = useAuth();
 
@@ -131,15 +156,30 @@ export default function Profile() {
 
                 <div>
                   <Label>Department</Label>
-                  <Input
-                    value={form.department}
-                    onChange={(e) =>
+                  
+                  <Select
+                    onValueChange={(value) =>
                       setForm({
                         ...form,
-                        department: e.target.value,
+                        department: value,
                       })
                     }
-                  />
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select department" />
+                    </SelectTrigger>
+      
+                    <SelectContent>
+                      {departments.map((dept) => (
+                        <SelectItem
+                          key={dept.value}
+                          value={dept.value}
+                        >
+                          {dept.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 {user.role === "student" && (
@@ -152,21 +192,6 @@ export default function Profile() {
                           setForm({
                             ...form,
                             rollNo: e.target.value,
-                          })
-                        }
-                      />
-                    </div>
-
-                    <div>
-                      <Label>CPI</Label>
-                      <Input
-                        type="number"
-                        step="0.01"
-                        value={form.cpi}
-                        onChange={(e) =>
-                          setForm({
-                            ...form,
-                            cpi: e.target.value,
                           })
                         }
                       />

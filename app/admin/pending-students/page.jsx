@@ -40,7 +40,7 @@ export default function PendingStudents() {
 
         {students.length === 0 && (
           <p className="text-center text-muted-foreground">
-            No pending students 🎉
+            No pending students
           </p>
         )}
 

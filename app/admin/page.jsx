@@ -100,6 +100,17 @@ export default function AdminDashboard() {
               </Button>
             </CardContent>
           </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Past Projects</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Button asChild className="w-full">
+                <Link href="/projects/past_projects">View</Link>
+              </Button>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </ProtectedRoute>

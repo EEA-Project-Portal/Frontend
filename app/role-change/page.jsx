@@ -40,10 +40,10 @@ export default function RoleChange() {
           onChange={(e) => setRole(e.target.value)}
         >
           <option value="">Select new role</option>
-          {user.role === "student" && (
+          {user?.role === "student" && (
             <option value="professor">Professor</option>
           )}
-          {user.role === "professor" && (
+          {user?.role === "professor" && (
             <option value="student">Student</option>
           )}
         </select>
