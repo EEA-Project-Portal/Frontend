@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import api from "../../../../services/api";
 import ProtectedRoute from "../../../../components/ProtectedRoute";
+import Navbar from "../../../../components/Navbar";
 
 import {
   Card,
@@ -73,8 +74,9 @@ export default function ApprovedStudents() {
 
   return (
     <ProtectedRoute roles={["professor"]}>
-      <div className="container px-30 py-20">
-        <h1 className="text-3xl font-semibold mb-6">
+      <div className="container mx-auto flex flex-col items-center bg-gray-300 min-h-screen">
+          <Navbar/>
+        <h1 className="py-10 text-4xl w-full text-center my-5 text-shadow-lg">
           Approved Students
         </h1>
 
@@ -92,7 +94,7 @@ export default function ApprovedStudents() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {students.map((req) => (
-            <Card key={req.id}>
+            <Card key={req.id} className="hover:shadow-lg hover:scale-[1.01] active:scale-[0.99]">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3">
                   {req.student.name}

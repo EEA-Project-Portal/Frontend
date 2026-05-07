@@ -19,16 +19,16 @@ export default function Home() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col bg-gray-300">
         {/* Top bar */}
-        <div className="flex items-center justify-between px-8 py-6 border-b bg-gray-300">
-          <h1 className="text-xl font-medium ">
+        <div className="flex items-center justify-between px-8 py-6 border-b bg-black text-white h-30">
+          <h1 className="text-2xl font-medium ">
             Welcome, {user?.name}
           </h1>
 
-          <Button size="icon" asChild>
+          <Button size="icon" variant="outline" className="text-black hover:bg-gray-300" asChild>
             <Link href="/profile">
-              <User className="h-5 w-5" />
+              <User className="h-10 w-10" />
             </Link>
           </Button>
         </div>

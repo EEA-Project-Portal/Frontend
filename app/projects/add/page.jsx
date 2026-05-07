@@ -4,6 +4,7 @@ import { useState } from "react";
 import api from "../../../services/api";
 import ProtectedRoute from "../../../components/ProtectedRoute";
 import { useRouter } from "next/navigation";
+import Navbar from "../../../components/Navbar";
 
 import {
   Card,
@@ -30,6 +31,7 @@ import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 
 import { toast } from "sonner";
+import { Nav } from "react-day-picker";
 
 export default function AddProject() {
   const router = useRouter();
@@ -72,15 +74,16 @@ export default function AddProject() {
 
   return (
     <ProtectedRoute roles={["professor"]}>
-      <div className="container mx-auto flex justify-center py-12">
-        <Card className="w-full max-w-2xl">
+      <Navbar/>
+      <div className="container mx-auto flex justify-center pt-9 bg-gray-300">
+        <Card className="w-full max-w-2xl mb-4">
           <CardHeader>
-            <CardTitle className="text-3xl">
-              Add New Project
+            <CardTitle className="text-3xl text-center text-shadow-md">
+              ADD NEW PROJECT
             </CardTitle>
           </CardHeader>
 
-          <CardContent className="space-y-6">
+          <CardContent className="space-y-5">
 
             {/* TITLE */}
             <div>
@@ -141,6 +144,7 @@ export default function AddProject() {
                     selected={deadline}
                     onSelect={setDeadline}
                     initialFocus
+                    disabled={{ before: new Date() }}
                   />
                 </PopoverContent>
               </Popover>

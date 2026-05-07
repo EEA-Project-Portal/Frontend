@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import api from "../../../services/api";
 import ProtectedRoute from "../../../components/ProtectedRoute";
 import Link from "next/link";
+import Navbar from "../../../components/Navbar";
 
 import {
   Card,
@@ -113,22 +114,23 @@ export default function Projects() {
 
   return (
     <ProtectedRoute roles={["professor"]}>
-      <div className="container mx-auto flex flex-col items-center">
-        <h1 className="py-20 text-4xl">
-          My Projects
+      <div className="container mx-auto flex flex-col items-center bg-gray-300 min-h-screen">
+        <Navbar/>
+        <h1 className="py-10 text-5xl w-full text-center my-5 text-shadow-lg">
+          MY PROJECTS
         </h1>
 
-        <div className="w-full max-w-3xl flex flex-col gap-6 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-10 w-full px-15">
           {projects.map((p) => (
             <Card
               key={p.id}
-              className="transition-all hover:shadow-lg"
+              className="transition-all hover:shadow-xl hover:scale-[1.01] active:scale-[0.99]"
             >
               <Link
                 href={`/projects/${p.id}`}
                 className="block"
               >
-                <CardHeader className="cursor-pointer hover:bg-muted/50">
+                <CardHeader className="cursor-pointer hover:bg-muted/50 mx-5 rounded">
                   <CardTitle className="text-2xl">
                     {p.title}
                   </CardTitle>
@@ -143,7 +145,7 @@ export default function Projects() {
                     variant="outline"
                     className="w-full"
                   >
-                    View Pending Requests
+                    Pending Requests
                   </Button>
                 </Link> }
 
@@ -152,16 +154,16 @@ export default function Projects() {
                 >
                   <Button
                     variant="secondary"
-                    className="w-full"
+                    className="w-full bg-gray-200 hover:bg-gray-300"
                   >
-                    View Approved Students
+                    Approved Students
                   </Button>
                 </Link>
                 {!p.done && <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button
                       variant="outline"
-                      className="w-full text-white bg-green-600 hover:bg-green-700 hover:text-white"
+                      className="w-full text-white bg-[#019401] hover:bg-[#017a01] hover:text-white"
                     >
                       Mark as Completed
                     </Button>
@@ -197,7 +199,7 @@ export default function Projects() {
                   <AlertDialogTrigger asChild>
                     <Button
                       variant="outline"
-                      className="w-full bg-red-600 text-white hover:bg-red-700 hover:text-white"
+                      className="w-full bg-[#be1313] text-white hover:bg-[#9f1717] hover:text-white"
                     > 
                       Stop Requests
                     </Button>
@@ -233,7 +235,7 @@ export default function Projects() {
                   <AlertDialogTrigger asChild>
                     <Button
                       variant="outline"
-                      className="w-full bg-green-600 text-white hover:bg-green-700 hover:text-white"
+                      className="w-full bg-[#019401] text-white hover:bg-[#017a01] hover:text-white"
                     >
                       Resume Requests
                     </Button>
@@ -271,8 +273,8 @@ export default function Projects() {
                 {!p.done ? <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button
-                      variant="destructive"
-                      className="w-full"
+                      variant="outline"
+                      className="w-full bg-[#be1313] text-white hover:bg-[#9f1717] hover:text-white"
                     >
                       Delete
                     </Button>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import api from "../../../../services/api";
 import ProtectedRoute from "../../../../components/ProtectedRoute";
+import Navbar from "../../../../components/Navbar";
 
 import {
   Card,
@@ -21,6 +22,8 @@ export default function PendingStudents() {
   const { id } = useParams();
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [approving, setApproving] = useState(false);
+  const [declining, setDeclining] = useState(false);
 
   useEffect(() => {
     const fetchRequests = async () => {
@@ -43,23 +46,28 @@ export default function PendingStudents() {
   }, [id]);
 
   const approveRequest = async (requestId) => {
+    setApproving(true);
     await api.post(`/requests/approve/${requestId}`);
     setRequests((prev) =>
       prev.filter((r) => r.id !== requestId)
     );
+    setApproving(false);
   };
 
   const declineRequest = async (requestId) => {
+    setDeclining(true);
     await api.post(`/requests/decline/${requestId}`);
     setRequests((prev) =>
       prev.filter((r) => r.id !== requestId)
     );
+    setDeclining(false);
   };
 
   return (
     <ProtectedRoute roles={["professor"]}>
-      <div className="container px-30 py-20">
-        <h1 className="text-3xl font-semibold mb-6">
+      <div className="container mx-auto flex flex-col items-center bg-gray-300 min-h-screen">
+        <Navbar/>
+        <h1 className="py-10 text-4xl w-full text-center my-5 text-shadow-lg">
           Pending Student Requests
         </h1>
 
@@ -75,7 +83,7 @@ export default function PendingStudents() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {requests.map((req) => (
           <Card key={req.id}>
             <CardHeader>
@@ -115,15 +123,16 @@ export default function PendingStudents() {
                 </Link>
               </Button>
 
-              <Button onClick={() => approveRequest(req.id)}>
-                Approve
+              <Button onClick={() => approveRequest(req.id)} disabled={approving}>
+                {approving ? "Approving" : "Approve"}
               </Button>
 
               <Button
                 variant="destructive"
                 onClick={() => declineRequest(req.id)}
+                disabled={declining}
               >
-                Decline
+                {declining ? "Declining" : "Decline"}
               </Button>
             </CardFooter>
           </Card>

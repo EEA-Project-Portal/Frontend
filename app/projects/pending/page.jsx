@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import api from "../../../services/api";
 import ProtectedRoute from "../../../components/ProtectedRoute";
 import Link from "next/link";
+import Navbar from "../../../components/Navbar";
 
 import {
   Card,
@@ -34,12 +35,13 @@ export default function Projects() {
 
   return (
     <ProtectedRoute roles={["student"]}>
-      <div className="container mx-auto flex flex-col items-center">
-        <h1 className="py-20 text-4xl">
+      <div className="container mx-auto flex flex-col items-center bg-gray-300 min-h-screen">
+        <Navbar/>
+        <h1 className="py-10 text-5xl w-full text-center my-5 text-shadow-lg">
           PENDING REQUESTS
         </h1>
 
-        <div className="w-full max-w-2xl flex flex-col gap-6">
+        <div className="w-full px-15 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((p) => (
             <Link
               key={p.id}

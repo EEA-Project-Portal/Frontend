@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import api from "../../services/api";
 import ProtectedRoute from "../../components/ProtectedRoute";
 import Link from "next/link";
+import Navbar from "../../components/Navbar";
 
 import {
   Card,
@@ -13,6 +14,7 @@ import {
 } from "@/components/ui/card";
 
 import { toast } from "sonner";
+import { Nav } from "react-day-picker";
 
 export default function Projects() {
   const [projects, setProjects] = useState([]);
@@ -35,19 +37,21 @@ export default function Projects() {
 
   return (
     <ProtectedRoute>
-      <div className="container mx-auto px-4">
-        <h1 className="py-20 text-4xl text-center">
+      <div className="container mx-auto flex flex-col items-center bg-gray-300 min-h-screen">
+        <Navbar/>
+        <h1 className="py-10 text-5xl w-full text-center my-5 text-shadow-lg">
           ALL PROJECTS
         </h1>
 
         {/* 🔹 3-column grid */}
         <div
           className="
-            mx-4
+            px-15
             grid gap-8
             grid-cols-1
             sm:grid-cols-2
             lg:grid-cols-3
+            w-full
           "
         >
           {projects.map((p) => (
@@ -60,11 +64,10 @@ export default function Projects() {
                 className="
                   h-full cursor-pointer
                   transition-all
-                  hover:shadow-lg
-                  hover:scale-[1.02]
-                  active:scale-[0.98]
+                  hover:shadow-xl hover:scale-[1.01]
+                  active:scale-[0.99]
                 "
-              >
+              > 
                 <CardHeader>
                   <CardTitle className="text-2xl">
                     {p.title}

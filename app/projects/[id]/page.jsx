@@ -6,6 +6,7 @@ import api from "../../../services/api";
 import ProtectedRoute from "../../../components/ProtectedRoute";
 import { useAuth } from "../../../context/AuthContext";
 import Link from "next/link";
+import Navbar from "../../../components/Navbar";
 
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -60,6 +61,7 @@ export default function ProjectDetail() {
   const [project, setProject] = useState(null);
   const [status, setStatus] = useState("none");
   const [message, setMessage] = useState("");
+  const [requesting, setRequesting] = useState(false);
 
   const [announcements, setAnnouncements] = useState([]);
   const [annTitle, setAnnTitle] = useState("");
@@ -73,6 +75,8 @@ export default function ProjectDetail() {
     prereq: "",
     req_deadline: null,
     materials: "",
+    canRequest: true,
+    done: false,
   });
 
   const [loading, setLoading] = useState(true);
@@ -80,7 +84,10 @@ export default function ProjectDetail() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await api.get("/projects");
+        let res = await api.get("/projects");
+        if(!res.data.some(p => p.id === parseInt(id))) {
+          res = await api.get("/projects/past-projects");
+        }
         const proj = res.data.find(p => p.id === parseInt(id));
 
         setProject(proj);
@@ -92,6 +99,9 @@ export default function ProjectDetail() {
             prereq: proj.prereq || "",
             req_deadline: proj.req_deadline ? new Date(proj.req_deadline) : null,
             materials: proj.materials || "",
+            canRequest: proj.canRequest,
+            done: proj.done,
+
           });
         }
       } catch {
@@ -149,12 +159,15 @@ export default function ProjectDetail() {
   };
 
   const requestProject = async () => {
+    setRequesting(true);
     try {
       await api.post(`/requests/project/${id}`, { message });
       toast.success("Project requested");
       setStatus("pending");
     } catch (err) {
       toast.error(err.response?.data?.message || "Request failed");
+    } finally {
+      setRequesting(false);
     }
   };
 
@@ -201,9 +214,9 @@ export default function ProjectDetail() {
 
   return (
     <ProtectedRoute>
-      <div className="container mx-auto py-10 flex justify-center">
+      <Navbar/>
+      <div className="container mx-auto py-10 flex justify-center bg-gray-300 min-h-screen">
         <Card className="w-full max-w-3xl">
-
           <CardHeader>
             <CardTitle className="text-3xl text-center">
               {project.title}
@@ -239,7 +252,7 @@ export default function ProjectDetail() {
                 <br/>
 
                 {user?.role==="student" && project.professor && (
-                  <Card>
+                  <Card className="bg-gray-200">
                     <CardHeader>
                       <CardTitle className="text-xl text-center">
                         Professor Details
@@ -260,10 +273,12 @@ export default function ProjectDetail() {
                   </Card>
                 )}
 
-                {user?.role === "student" && status === "none" && (
+                {user?.role === "student" && status === "none" && project.canRequest && (
                   <>
                     <Textarea value={message} placeholder="Why you want this project?" onChange={(e)=>setMessage(e.target.value)} />
-                    <Button onClick={requestProject}>Request</Button>
+                    <Button onClick={requestProject} disabled={requesting}>
+                      {requesting ? "Requesting..." : "Request"}
+                    </Button>
                   </>
                 )}
 
@@ -275,7 +290,7 @@ export default function ProjectDetail() {
 
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>Withdraw?</AlertDialogTitle>
+                        <AlertDialogTitle>Are you sure you want to withdraw your request?</AlertDialogTitle>
                       </AlertDialogHeader>
 
                       <AlertDialogFooter>
@@ -361,33 +376,55 @@ export default function ProjectDetail() {
 
               <TabsContent value="announcements" className="space-y-4 mt-4">
 
-                {announcements.map(a=>(
+              {announcements.length === 0 ? (
+                <p className="text-center text-gray-500">
+                  No announcements yet.
+                </p>
+              ) : (
+                announcements.map((a) => (
                   <Card key={a.id}>
                     <CardHeader className="flex justify-between flex-row">
                       <CardTitle>{a.title}</CardTitle>
 
-                      {user?.role==="professor" && (
-                        <Button size="sm" variant="destructive" onClick={()=>deleteAnnouncement(a.id)}>Delete</Button>
+                      {user?.role === "professor" && (
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          onClick={() => deleteAnnouncement(a.id)}
+                        >
+                          Delete
+                        </Button>
                       )}
                     </CardHeader>
 
                     <CardContent>{a.message}</CardContent>
                   </Card>
-                ))}
+                ))
+              )}
 
-                {user?.role==="professor" && (
-                  <Card>
-                    <CardHeader><CardTitle>Add Announcement</CardTitle></CardHeader>
-                    <CardContent className="space-y-3">
-                      <Input value={annTitle} onChange={e=>setAnnTitle(e.target.value)} placeholder="Title"/>
-                      <Textarea value={annMsg} onChange={e=>setAnnMsg(e.target.value)} placeholder="Message"/>
-                      <Button onClick={addAnnouncement}>Publish</Button>
-                    </CardContent>
-                  </Card>
-                )}
+              {user?.role === "professor" && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Add Announcement</CardTitle>
+                  </CardHeader>
 
-              </TabsContent>
+                  <CardContent className="space-y-3">
+                    <Input
+                      value={annTitle}
+                      onChange={(e) => setAnnTitle(e.target.value)}
+                      placeholder="Title"
+                    />
+                    <Textarea
+                      value={annMsg}
+                      onChange={(e) => setAnnMsg(e.target.value)}
+                      placeholder="Message"
+                    />
+                    <Button onClick={addAnnouncement}>Publish</Button>
+                  </CardContent>
+                </Card>
+              )}
 
+            </TabsContent>
             </Tabs>
 
           </CardContent>

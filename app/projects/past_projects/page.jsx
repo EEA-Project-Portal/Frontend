@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import api from "../../../services/api";
 import ProtectedRoute from "../../../components/ProtectedRoute";
 import Link from "next/link";
+import Navbar from "../../../components/Navbar";
 
 import {
   Card,
@@ -32,12 +33,13 @@ export default function PastProjects() {
 
   return (
     <ProtectedRoute>
-      <div className="container mx-auto py-20">
-        <h1 className="text-4xl text-center mb-10">
-          All Past Projects
+      <div className="container mx-auto flex flex-col items-center bg-gray-300 min-h-screen">
+        <Navbar/>
+        <h1 className="py-10 text-5xl w-full text-center my-5 text-shadow-lg">
+          ALL PAST PROJECTS
         </h1>
 
-        <div className="flex flex-col gap-6 max-w-3xl mx-auto">
+        <div className="w-full px-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mx-auto">
           {projects.map((p) => (
             <Link key={p.id} href={`/projects/past_projects/${p.id}`}>
             <Card
